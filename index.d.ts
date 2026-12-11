@@ -8,12 +8,18 @@ declare namespace cleanupPlugin {
 
   type PicoMatchGlob = string | RegExp | Array<string | RegExp>
 
+  type CommentFilter =
+    | 'all' | 'none' | 'some' | 'license' | 'eslint' | 'flow' | 'istanbul'
+    | 'jsdoc' | 'jshint' | 'jslint' | 'sources' | 'ts' | 'ts3s'
+    | 'srcmaps' | 'jscs' | RegExp
+
   interface Options {
     /**
      * Determinates which comments must be preserved.
+     * Booleans are aliases for 'all' and 'none'; an empty string uses the default.
      * @default ['some']
      */
-    comments?: string | RegExp | Array<string | RegExp>
+    comments?: CommentFilter | CommentFilter[] | boolean | ''
     /**
      * Should js-cleanup also compact whitespace and blank lines
      * in the preserved multiline comments?
